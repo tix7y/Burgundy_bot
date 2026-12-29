@@ -113,18 +113,19 @@ bot.command("admin", async (ctx) => {
     `${index + 1}. ${user.first_name} ${user.username ? "(@" + user.username + ")" : ""} — ${user.language_code}`
   );
   await ctx.reply(
-    `🛠 ${t(language, "admin")}\n\n${t(language, "users")}: ${total ?? 0}\n\nПоследние пользователи:\n${lines.join("\n") || "—"}`,
-    { reply_markup: new InlineKeyboard().text("Обновить статистику", "admin:refresh") }
+    `🛠 ${t(language, "admin")}\n\n${t(language, "users")}: ${total ?? 0}\n\n${t(language, "admin_recent")}\n${lines.join("\n") || "—"}`,
+    { reply_markup: new InlineKeyboard().text(t(language, "refresh"), "admin:refresh") }
   );
 });
 
 bot.callbackQuery("admin:refresh", async (ctx) => {
+  const language = await saveUser(ctx.from);
   if (String(ctx.from.id) !== adminId) {
-    await ctx.answerCallbackQuery({ text: "Access denied", show_alert: true });
+    await ctx.answerCallbackQuery({ text: t(language, "access_denied"), show_alert: true });
     return;
   }
-  await ctx.answerCallbackQuery("Обновлено");
-  await ctx.reply("Статистика обновлена. Используй /admin для просмотра.");
+  await ctx.answerCallbackQuery(t(language, "updated"));
+  await ctx.reply(t(language, "updated"));
 });
 
 bot.catch((error) => console.error("Telegram update error:", error));
