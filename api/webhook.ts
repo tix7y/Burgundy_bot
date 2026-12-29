@@ -124,8 +124,19 @@ bot.callbackQuery("admin:refresh", async (ctx) => {
     await ctx.answerCallbackQuery({ text: t(language, "access_denied"), show_alert: true });
     return;
   }
+  const [{ count: total }, { data: recent }] = await Promise.all([
+    db.from("telegram_users").select("*", { count: "exact", head: true }),
+    db.from("telegram_users").select("telegram_id, username, first_name, language_code, last_seen_at")
+      .order("last_seen_at", { ascending: false }).limit(10)
+  ]);
+  const lines = (recent ?? []).map((user, index) =>
+    `${index + 1}. ${user.first_name} ${user.username ? "(@" + user.username + ")" : ""} — ${user.language_code}`
+  );
+  await ctx.editMessageText(
+    `🛠 ${t(language, "admin")}\\n\\n${t(language, "users")}: ${total ?? 0}\\n\\n${t(language, "admin_recent")}\\n${lines.join("\\n") || "—"}`,
+    { reply_markup: new InlineKeyboard().text(t(language, "refresh"), "admin:refresh") }
+  );
   await ctx.answerCallbackQuery(t(language, "updated"));
-  await ctx.reply(t(language, "updated"));
 });
 
 bot.catch((error) => console.error("Telegram update error:", error));
