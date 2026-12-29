@@ -133,7 +133,7 @@ bot.callbackQuery("admin:refresh", async (ctx) => {
     `${index + 1}. ${user.first_name} ${user.username ? "(@" + user.username + ")" : ""} — ${user.language_code}`
   );
   await ctx.editMessageText(
-    `🛠 ${t(language, "admin")}\\n\\n${t(language, "users")}: ${total ?? 0}\\n\\n${t(language, "admin_recent")}\\n${lines.join("\\n") || "—"}`,
+    `🛠 ${t(language, "admin")}\n\n${t(language, "users")}: ${total ?? 0}\n\n${t(language, "admin_recent")}\n${lines.join("\n") || "—"}`,
     { reply_markup: new InlineKeyboard().text(t(language, "refresh"), "admin:refresh") }
   );
   await ctx.answerCallbackQuery(t(language, "updated"));
