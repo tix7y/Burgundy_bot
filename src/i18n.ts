@@ -1,0 +1,51 @@
+export const supportedLanguages = [
+  "en", "de", "uk", "ru", "es", "fr", "it", "pt", "pl", "tr",
+  "ar", "hi", "zh", "ja", "ko", "nl", "sv", "cs", "ro", "el"
+] as const;
+
+export type Language = typeof supportedLanguages[number];
+
+const messages: Record<Language, Record<string, string>> = {
+  en: { welcome: "Welcome to Burgundy!\nManage your bots and apps, open your workspace, and use your tools.", open_app: "Open Burgundy", language: "Language", choose_language: "Choose your language:", admin: "Admin panel", users: "Users", language_saved: "Language preference saved.", app_unavailable: "The Mini App is not configured yet. Please try again later.", admin_denied: "You do not have permission to access this section.", help: "Use /start to open the main menu. Use /language to change the language." },
+  de: { welcome: "Willkommen bei Burgundy!\nVerwalte deine Bots und Apps, öffne deinen Arbeitsbereich und nutze deine Tools.", open_app: "Burgundy öffnen", language: "Sprache", choose_language: "Wähle deine Sprache:", admin: "Adminbereich", users: "Benutzer", language_saved: "Spracheinstellung gespeichert.", app_unavailable: "Die Mini App ist noch nicht konfiguriert. Bitte versuche es später erneut.", admin_denied: "Du hast keinen Zugriff auf diesen Bereich.", help: "Nutze /start für das Hauptmenü und /language zum Ändern der Sprache." },
+  uk: { welcome: "Вітаємо у Burgundy!\nКеруй ботами й застосунками, відкривай робочий простір та користуйся інструментами.", open_app: "Відкрити Burgundy", language: "Мова", choose_language: "Обери мову:", admin: "Панель адміністратора", users: "Користувачі", language_saved: "Мову збережено.", app_unavailable: "Mini App ще не налаштовано. Спробуй пізніше.", admin_denied: "У тебе немає доступу до цього розділу.", help: "Використовуй /start для головного меню та /language для зміни мови." },
+  ru: { welcome: "Добро пожаловать в Burgundy!\nУправляй ботами и приложениями, открывай рабочее пространство и пользуйся инструментами.", open_app: "Открыть Burgundy", language: "Язык", choose_language: "Выбери язык:", admin: "Панель администратора", users: "Пользователи", language_saved: "Язык сохранён.", app_unavailable: "Mini App пока не настроено. Попробуй позже.", admin_denied: "У тебя нет доступа к этому разделу.", help: "Используй /start для главного меню и /language для смены языка." },
+  es: { welcome: "¡Te damos la bienvenida a Burgundy!\nAdministra tus bots y aplicaciones y abre tu espacio de trabajo.", open_app: "Abrir Burgundy", language: "Idioma", choose_language: "Elige tu idioma:", admin: "Panel de administración", users: "Usuarios", language_saved: "Idioma guardado.", app_unavailable: "La Mini App aún no está configurada.", admin_denied: "No tienes permiso para acceder a esta sección.", help: "Usa /start para abrir el menú y /language para cambiar el idioma." },
+  fr: { welcome: "Bienvenue sur Burgundy !\nGérez vos bots et applications et ouvrez votre espace de travail.", open_app: "Ouvrir Burgundy", language: "Langue", choose_language: "Choisissez votre langue :", admin: "Panneau administrateur", users: "Utilisateurs", language_saved: "Langue enregistrée.", app_unavailable: "La Mini App n'est pas encore configurée.", admin_denied: "Vous n'avez pas accès à cette section.", help: "Utilisez /start pour le menu et /language pour changer de langue." },
+  it: { welcome: "Benvenuto su Burgundy!\nGestisci bot e app e apri il tuo spazio di lavoro.", open_app: "Apri Burgundy", language: "Lingua", choose_language: "Scegli la lingua:", admin: "Pannello amministratore", users: "Utenti", language_saved: "Lingua salvata.", app_unavailable: "La Mini App non è ancora configurata.", admin_denied: "Non hai accesso a questa sezione.", help: "Usa /start per il menu e /language per cambiare lingua." },
+  pt: { welcome: "Boas-vindas ao Burgundy!\nGerencie seus bots e aplicativos e abra seu espaço de trabalho.", open_app: "Abrir Burgundy", language: "Idioma", choose_language: "Escolha seu idioma:", admin: "Painel de administração", users: "Usuários", language_saved: "Idioma salvo.", app_unavailable: "O Mini App ainda não está configurado.", admin_denied: "Você não tem acesso a esta seção.", help: "Use /start para abrir o menu e /language para alterar o idioma." },
+  pl: { welcome: "Witamy w Burgundy!\nZarządzaj botami i aplikacjami oraz otwórz swój obszar roboczy.", open_app: "Otwórz Burgundy", language: "Język", choose_language: "Wybierz język:", admin: "Panel administratora", users: "Użytkownicy", language_saved: "Zapisano język.", app_unavailable: "Mini App nie jest jeszcze skonfigurowana.", admin_denied: "Nie masz dostępu do tej sekcji.", help: "Użyj /start, aby otworzyć menu, i /language, aby zmienić język." },
+  tr: { welcome: "Burgundy'ye hoş geldin!\nBotlarını ve uygulamalarını yönet, çalışma alanını aç.", open_app: "Burgundy'yi aç", language: "Dil", choose_language: "Dilini seç:", admin: "Yönetici paneli", users: "Kullanıcılar", language_saved: "Dil tercihi kaydedildi.", app_unavailable: "Mini App henüz yapılandırılmadı.", admin_denied: "Bu bölüme erişim iznin yok.", help: "Menü için /start, dili değiştirmek için /language kullan." },
+  ar: { welcome: "مرحباً بك في Burgundy!\nأدر روبوتاتك وتطبيقاتك وافتح مساحة العمل.", open_app: "افتح Burgundy", language: "اللغة", choose_language: "اختر لغتك:", admin: "لوحة الإدارة", users: "المستخدمون", language_saved: "تم حفظ اللغة.", app_unavailable: "التطبيق المصغر غير مُعد بعد.", admin_denied: "ليس لديك إذن للوصول إلى هذا القسم.", help: "استخدم /start للقائمة و /language لتغيير اللغة." },
+  hi: { welcome: "Burgundy में आपका स्वागत है!\nअपने बॉट और ऐप प्रबंधित करें और अपना कार्यक्षेत्र खोलें।", open_app: "Burgundy खोलें", language: "भाषा", choose_language: "अपनी भाषा चुनें:", admin: "व्यवस्थापक पैनल", users: "उपयोगकर्ता", language_saved: "भाषा सहेजी गई।", app_unavailable: "Mini App अभी कॉन्फ़िगर नहीं है।", admin_denied: "आपको इस अनुभाग तक पहुँचने की अनुमति नहीं है।", help: "मेनू के लिए /start और भाषा बदलने के लिए /language का उपयोग करें।" },
+  zh: { welcome: "欢迎使用 Burgundy！\n管理你的机器人和应用，打开工作区并使用工具。", open_app: "打开 Burgundy", language: "语言", choose_language: "请选择语言：", admin: "管理面板", users: "用户", language_saved: "语言偏好已保存。", app_unavailable: "Mini App 尚未配置。", admin_denied: "你无权访问此部分。", help: "使用 /start 打开菜单，使用 /language 更改语言。" },
+  ja: { welcome: "Burgundyへようこそ！\nボットやアプリを管理し、ワークスペースを開きましょう。", open_app: "Burgundyを開く", language: "言語", choose_language: "言語を選択してください：", admin: "管理パネル", users: "ユーザー", language_saved: "言語設定を保存しました。", app_unavailable: "Mini Appはまだ設定されていません。", admin_denied: "このセクションへのアクセス権がありません。", help: "/startでメニュー、/languageで言語を変更できます。" },
+  ko: { welcome: "Burgundy에 오신 것을 환영합니다!\n봇과 앱을 관리하고 작업 공간을 여세요.", open_app: "Burgundy 열기", language: "언어", choose_language: "언어를 선택하세요:", admin: "관리자 패널", users: "사용자", language_saved: "언어 설정이 저장되었습니다.", app_unavailable: "Mini App이 아직 설정되지 않았습니다.", admin_denied: "이 섹션에 접근할 권한이 없습니다.", help: "/start로 메뉴를 열고 /language로 언어를 변경하세요." },
+  nl: { welcome: "Welkom bij Burgundy!\nBeheer je bots en apps en open je werkruimte.", open_app: "Burgundy openen", language: "Taal", choose_language: "Kies je taal:", admin: "Beheerderspaneel", users: "Gebruikers", language_saved: "Taalvoorkeur opgeslagen.", app_unavailable: "De Mini App is nog niet ingesteld.", admin_denied: "Je hebt geen toegang tot dit onderdeel.", help: "Gebruik /start voor het menu en /language om de taal te wijzigen." },
+  sv: { welcome: "Välkommen till Burgundy!\nHantera dina botar och appar och öppna din arbetsyta.", open_app: "Öppna Burgundy", language: "Språk", choose_language: "Välj språk:", admin: "Adminpanel", users: "Användare", language_saved: "Språket har sparats.", app_unavailable: "Mini App är inte konfigurerad ännu.", admin_denied: "Du har inte behörighet till den här delen.", help: "Använd /start för menyn och /language för att byta språk." },
+  cs: { welcome: "Vítejte v Burgundy!\nSpravujte své boty a aplikace a otevřete pracovní prostor.", open_app: "Otevřít Burgundy", language: "Jazyk", choose_language: "Vyberte jazyk:", admin: "Panel správce", users: "Uživatelé", language_saved: "Jazyk byl uložen.", app_unavailable: "Mini App zatím není nakonfigurována.", admin_denied: "K této sekci nemáte přístup.", help: "Pro nabídku použijte /start a pro změnu jazyka /language." },
+  ro: { welcome: "Bun venit la Burgundy!\nGestionează-ți boții și aplicațiile și deschide spațiul de lucru.", open_app: "Deschide Burgundy", language: "Limbă", choose_language: "Alege limba:", admin: "Panou de administrare", users: "Utilizatori", language_saved: "Limba a fost salvată.", app_unavailable: "Mini App nu este încă configurată.", admin_denied: "Nu ai acces la această secțiune.", help: "Folosește /start pentru meniu și /language pentru schimbarea limbii." },
+  el: { welcome: "Καλώς ήρθες στο Burgundy!\nΔιαχειρίσου τα bot και τις εφαρμογές σου.", open_app: "Άνοιγμα Burgundy", language: "Γλώσσα", choose_language: "Επίλεξε γλώσσα:", admin: "Πίνακας διαχείρισης", users: "Χρήστες", language_saved: "Η γλώσσα αποθηκεύτηκε.", app_unavailable: "Το Mini App δεν έχει ρυθμιστεί ακόμη.", admin_denied: "Δεν έχεις πρόσβαση σε αυτή την ενότητα.", help: "Χρησιμοποίησε /start για το μενού και /language για αλλαγή γλώσσας." }
+};
+
+const labels: Record<Language, string> = {
+  en: "English", de: "Deutsch", uk: "Українська", ru: "Русский", es: "Español",
+  fr: "Français", it: "Italiano", pt: "Português", pl: "Polski", tr: "Türkçe",
+  ar: "العربية", hi: "हिन्दी", zh: "中文", ja: "日本語", ko: "한국어",
+  nl: "Nederlands", sv: "Svenska", cs: "Čeština", ro: "Română", el: "Ελληνικά"
+};
+
+export function resolveLanguage(languageCode?: string | null): Language {
+  const normalized = (languageCode || "en").toLowerCase().split("-")[0];
+  return (supportedLanguages as readonly string[]).includes(normalized)
+    ? normalized as Language
+    : "en";
+}
+
+export function t(language: Language, key: string): string {
+  return messages[language]?.[key] ?? messages.en[key] ?? key;
+}
+
+export function languageLabel(language: Language): string {
+  return labels[language];
+}
