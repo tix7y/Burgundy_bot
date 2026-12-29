@@ -7,10 +7,10 @@ const token = process.env.TELEGRAM_BOT_TOKEN;
 const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const adminId = process.env.ADMIN_TELEGRAM_ID || "6103829881";
+const adminId = process.env.ADMIN_TELEGRAM_ID;
 const miniAppUrl = process.env.MINI_APP_URL;
 
-if (!token || !webhookSecret || !supabaseUrl || !serviceKey) {
+if (!token || !webhookSecret || !supabaseUrl || !serviceKey || !adminId) {
   throw new Error("Missing required environment variables for Burgundy Bot.");
 }
 
