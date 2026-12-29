@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { Bot, InlineKeyboard, webhookCallback } from "grammy";
 import { createClient } from "@supabase/supabase-js";
 import { languageLabel, resolveLanguage, supportedLanguages, t, type Language } from "../src/i18n.js";
@@ -129,17 +129,18 @@ bot.callbackQuery("admin:refresh", async (ctx) => {
 
 bot.catch((error) => console.error("Telegram update error:", error));
 
-const handleUpdate = webhookCallback(bot, "https", {
-  secretToken: webhookSecret,
-  onTimeout: "return"
-});
+const handleUpdate = webhookCallback(bot, "https", { onTimeout: "return" });
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== "POST") { res.statusCode = 405; return res.end("Method Not Allowed"); }
+  if (req.headers["x-telegram-bot-api-secret-token"] !== webhookSecret) {
+    res.statusCode = 401;
+    return res.end("Unauthorized");
+  }
   try {
     await handleUpdate(req, res);
   } catch (error) {
     console.error("Webhook failed:", error);
-    if (!res.headersSent) res.status(500).send("Webhook error");
+    if (!res.headersSent) { res.statusCode = 500; res.end("Webhook error"); }
   }
 }
