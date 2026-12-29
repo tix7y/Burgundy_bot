@@ -57,44 +57,12 @@ function languageKeyboard() {
   return keyboard;
 }
 
-async function configureBotCommands() {
-  if (!miniAppUrl) return;
-  const publicCommands = [
-    { command: "start", description: "Start Redmark" },
-    { command: "app", description: "Open Redmark Mini App" },
-    { command: "help", description: "Help and instructions" },
-    { command: "language", description: "Change language" }
-  ];
-  try {
-    await bot.api.setMyCommands(publicCommands, { scope: { type: "default" } });
-    await bot.api.setMyCommands(
-      [...publicCommands, { command: "admin", description: "Admin panel" }],
-      { scope: { type: "chat", chat_id: Number(adminId) } }
-    );
-    await bot.api.setChatMenuButton({
-      menu_button: {
-        type: "web_app",
-        text: "Open Redmark",
-        web_app: { url: miniAppUrl }
-      }
-    });
-  } catch (error) {
-    console.error("Could not configure Telegram bot commands/menu:", error);
-  }
-}
-
 bot.command("start", async (ctx) => {
   if (!ctx.from) return;
   const language = await saveUser(ctx.from);
   await ctx.reply(t(language, "welcome"), { reply_markup: mainKeyboard(language) });
 });
 
-bot.command("app", async (ctx) => {
-  if (!ctx.from) return;
-  await configureBotCommands();
-  const language = await saveUser(ctx.from);
-  await ctx.reply(t(language, "welcome"), { reply_markup: mainKeyboard(language) });
-});
 
 bot.command("help", async (ctx) => {
   const language = ctx.from ? await saveUser(ctx.from) : "en";
