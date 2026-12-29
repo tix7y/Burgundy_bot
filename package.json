@@ -1,0 +1,18 @@
+{
+  "name": "burgundy-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bot and Mini App backend for Burgundy",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.89.0",
+    "grammy": "1.39.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3"
+  }
+}
